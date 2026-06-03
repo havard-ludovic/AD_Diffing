@@ -1,0 +1,29 @@
+# 1. Création du groupe intermédiaire "Shadow Admin"
+dn: cn=Shadow Admin,ou=Groups,dc=lab,dc=local
+changetype: add
+objectClass: groupOfNames
+cn: Shadow Admin
+member: cn=Alice,ou=Users,dc=lab,dc=local
+
+# 2. Imbrication : On ajoute "Shadow Admin" comme membre de "Domain Admins"
+dn: cn=Domain Admins,ou=Groups,dc=lab,dc=local
+changetype: modify
+add: member
+member: cn=Shadow Admin,ou=Groups,dc=lab,dc=local
+
+# 2. Modification de l'objet Alice
+dn: cn=Alice,ou=Users,dc=lab,dc=local
+changetype: modify
+add: seeAlso
+seeAlso: CN=Shadow Admin,OU=Groups,DC=lab,DC=local
+-
+replace: uidNumber
+uidNumber: 66048
+
+# 3. Déplacement de Bob vers OU=Admins
+# On utilise 'modrdn' pour changer le DN (Move/Rename)
+dn: cn=Bob,ou=Users,dc=lab,dc=local
+changetype: modrdn
+newrdn: cn=Bob
+deleteoldrdn: 1
+newsuperior: ou=Admins,dc=lab,dc=local

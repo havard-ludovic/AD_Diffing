@@ -1,0 +1,74 @@
+# 0. La Racine du Domaine (OBLIGATOIRE après un reset)
+dn: dc=lab,dc=local
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: lab
+dc: lab
+
+# 1. Les Unités Organisationnelles
+dn: ou=Users,dc=lab,dc=local
+objectClass: organizationalUnit
+ou: Users
+
+dn: ou=Admins,dc=lab,dc=local
+objectClass: organizationalUnit
+ou: Admins
+
+dn: ou=Groups,dc=lab,dc=local
+objectClass: organizationalUnit
+ou: Groups
+
+# 2. Les Groupes
+dn: cn=Domain Users,ou=Users,dc=lab,dc=local
+objectClass: groupOfNames
+cn: Domain Users
+member: cn=Alice,ou=Users,dc=lab,dc=local
+
+dn: cn=HR_Staff,ou=Groups,dc=lab,dc=local
+objectClass: groupOfNames
+cn: HR_Staff
+member: cn=Alice,ou=Users,dc=lab,dc=local
+
+dn: cn=Domain Admins,ou=Groups,dc=lab,dc=local
+objectClass: groupOfNames
+cn: Domain Admins
+member: cn=Admin_Svc,ou=Admins,dc=lab,dc=local
+
+# 3. Utilisateur : Alice
+dn: cn=Alice,ou=Users,dc=lab,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Alice
+sn: Alice
+uid: alice
+uidNumber: 512
+gidNumber: 1000
+homeDirectory: /home/alice
+description: 2026-10-20T14:30:00
+
+# 4. Utilisateur : Admin_Svc
+dn: cn=Admin_Svc,ou=Admins,dc=lab,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Admin_Svc
+sn: Admin_Svc
+uid: admin_svc
+uidNumber: 66048
+gidNumber: 1001
+homeDirectory: /home/admin_svc
+employeeType: http/web01.lab.local
+description: 2026-09-01T08:00:00
+
+# 5. Utilisateur : Bob (celui qui va être déplacé)
+dn: cn=Bob,ou=Users,dc=lab,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Bob
+sn: Bob
+uid: bob
+uidNumber: 1005
+gidNumber: 1000
+homeDirectory: /home/bob
+description: 2026-10-21T09:00:00
+
